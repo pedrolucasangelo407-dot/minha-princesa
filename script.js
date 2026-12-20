@@ -1,17 +1,15 @@
 
-/* =========================================
-   MINHA PRINCESA ESTRESSADINHA
-   SISTEMA DE INTERAÇÕES
-========================================= */
+
+// ========================================
+// MINHA PRINCESA ESTRESSADINHA 💛💙
+// Script principal do site
+// ========================================
 
 
-/* =========================================
-   1. ELEMENTOS PRINCIPAIS
-========================================= */
-
+// ELEMENTOS PRINCIPAIS
 const botaoEntrar = document.getElementById("botao-entrar");
 
-const cartoes = document.querySelectorAll(".cartao");
+const botoesCards = document.querySelectorAll(".card");
 
 const paginas = document.querySelectorAll(".pagina");
 
@@ -19,74 +17,76 @@ const botoesVoltar = document.querySelectorAll(".botao-voltar");
 
 const botaoSurpresa = document.getElementById("botao-surpresa");
 
+const mensagemSecreta = document.getElementById("mensagem-secreta");
 
-/* =========================================
-   2. BOTÃO DA TELA INICIAL
-========================================= */
 
-botaoEntrar.addEventListener("click", () => {
+// ========================================
+// ENTRAR NO SITE
+// ========================================
 
-    document.getElementById("menu").scrollIntoView({
-        behavior: "smooth",
-        block: "start"
+if (botaoEntrar) {
+    botaoEntrar.addEventListener("click", () => {
+        const menu = document.getElementById("menu");
+
+        if (menu) {
+            menu.scrollIntoView({
+                behavior: "smooth"
+            });
+        }
     });
+}
 
-});
 
-
-/* =========================================
-   3. ABRIR UMA SEÇÃO
-========================================= */
+// ========================================
+// ABRIR UMA PÁGINA
+// ========================================
 
 function abrirPagina(id) {
-
-    const paginaSelecionada = document.getElementById(id);
-
-    if (!paginaSelecionada) {
-        return;
-    }
 
     // Esconde todas as páginas
     paginas.forEach((pagina) => {
         pagina.hidden = true;
     });
 
-    // Mostra somente a página selecionada
-    paginaSelecionada.hidden = false;
+    // Encontra a página selecionada
+    const paginaSelecionada = document.getElementById(id);
 
-    // Leva a pessoa até o conteúdo
-    setTimeout(() => {
+    if (paginaSelecionada) {
 
+        paginaSelecionada.hidden = false;
+
+        // Volta a rolagem para o início da seção
         paginaSelecionada.scrollIntoView({
             behavior: "smooth",
-            block: "center"
+            block: "start"
         });
 
-    }, 100);
-
+    }
 }
 
 
-/* =========================================
-   4. CLIQUE NOS CARTÕES
-========================================= */
+// ========================================
+// CLIQUE NOS CARTÕES
+// ========================================
 
-cartoes.forEach((cartao) => {
+botoesCards.forEach((card) => {
 
-    cartao.addEventListener("click", () => {
+    card.addEventListener("click", () => {
 
-        const destino = cartao.dataset.target;
+        const destino = card.dataset.target;
 
-        abrirPagina(destino);
+        if (destino) {
+            abrirPagina(destino);
+        }
 
     });
 
 });
 
 
-/* =========================================
-   5. VOLTAR AO MENU
-========================================= */
+// ========================================
+// BOTÕES DE VOLTAR
+// ========================================
 
 botoesVoltar.forEach((botao) => {
 
@@ -97,114 +97,102 @@ botoesVoltar.forEach((botao) => {
             pagina.hidden = true;
         });
 
-        // Volta para os cartões
-        document.getElementById("menu").scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
+        // Volta ao menu
+        const menu = document.getElementById("menu");
+
+        if (menu) {
+            menu.scrollIntoView({
+                behavior: "smooth"
+            });
+        }
 
     });
 
 });
 
 
-/* =========================================
-   6. SISTEMA DE CORAÇÕES
-========================================= */
+// ========================================
+// CORAÇÕES ANIMADOS
+// ========================================
 
-function criarCoracoes() {
+function criarCoracoes(quantidade = 24) {
 
-    const quantidade = 22;
+    // Respeita a configuração de acessibilidade
+    const movimentoReduzido = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (movimentoReduzido) return;
+
+    const simbolos = ["💛", "💙"];
 
     for (let i = 0; i < quantidade; i++) {
 
         const coracao = document.createElement("span");
 
-        coracao.textContent = Math.random() > 0.5 ? "💛" : "💙";
+        coracao.classList.add("coracao-animado");
 
-        coracao.style.position = "fixed";
+        coracao.textContent =
+            simbolos[Math.floor(Math.random() * simbolos.length)];
 
+        // Posição horizontal aleatória
         coracao.style.left = Math.random() * 100 + "vw";
 
-        coracao.style.bottom = "-30px";
-
+        // Tamanho aleatório
         coracao.style.fontSize =
-            (Math.random() * 16 + 15) + "px";
+            Math.random() * 15 + 15 + "px";
 
-        coracao.style.pointerEvents = "none";
-
-        coracao.style.zIndex = "9999";
-
-        coracao.style.animation =
-            `subirCoracao ${Math.random() * 2 + 3}s ease-out forwards`;
+        // Duração aleatória
+        coracao.style.animationDuration =
+            Math.random() * 3 + 3 + "s";
 
         document.body.appendChild(coracao);
 
-        // Remove o elemento após a animação
-        setTimeout(() => {
+        // Remove depois da animação
+        coracao.addEventListener("animationend", () => {
             coracao.remove();
-        }, 5500);
+        });
 
     }
 
 }
 
 
-/* =========================================
-   7. BOTÃO DA SURPRESA
-========================================= */
+// ========================================
+// BOTÃO SURPRESA
+// ========================================
 
-if (botaoSurpresa) {
+if (botaoSurpresa && mensagemSecreta) {
 
     botaoSurpresa.addEventListener("click", () => {
 
-        criarCoracoes();
+        // Revela a mensagem
+        mensagemSecreta.hidden = false;
 
-        botaoSurpresa.textContent = "Você é especial! 💛";
+        // Altera o botão
+        botaoSurpresa.textContent = "Surpresa revelada! 💛";
 
+        // Impede vários cliques
         botaoSurpresa.disabled = true;
+
+        // Solta corações
+        criarCoracoes(30);
 
     });
 
 }
 
 
-/* =========================================
-   8. ANIMAÇÃO DOS CORAÇÕES
-========================================= */
+// ========================================
+// ESTADO INICIAL DO SITE
+// ========================================
 
-const estiloAnimacao = document.createElement("style");
-
-estiloAnimacao.textContent = `
-
-    @keyframes subirCoracao {
-
-        0% {
-            transform: translateY(0) rotate(0deg);
-            opacity: 0;
-        }
-
-        15% {
-            opacity: 1;
-        }
-
-        100% {
-            transform: translateY(-110vh) rotate(35deg);
-            opacity: 0;
-        }
-
-    }
-
-`;
-
-document.head.appendChild(estiloAnimacao);
-
-
-/* =========================================
-   9. INICIALIZAÇÃO
-========================================= */
-
-// Todas as páginas começam fechadas
+// Mantém todas as páginas internas escondidas
 paginas.forEach((pagina) => {
     pagina.hidden = true;
 });
+
+// Mantém a surpresa escondida
+if (mensagemSecreta) {
+    mensagemSecreta.hidden = true;
+}
