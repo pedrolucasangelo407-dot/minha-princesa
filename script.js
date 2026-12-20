@@ -1,15 +1,12 @@
 
+/* ========================================
+   MINHA PRINCESA ESTRESSADINHA 💛💙
+======================================== */
 
-// ========================================
-// MINHA PRINCESA ESTRESSADINHA 💛💙
-// Script principal do site
-// ========================================
-
-
-// ELEMENTOS PRINCIPAIS
+// ELEMENTOS
 const botaoEntrar = document.getElementById("botao-entrar");
 
-const botoesCards = document.querySelectorAll(".card");
+const botoesCards = document.querySelectorAll(".cartao");
 
 const paginas = document.querySelectorAll(".pagina");
 
@@ -21,47 +18,44 @@ const mensagemSecreta = document.getElementById("mensagem-secreta");
 
 
 // ========================================
-// ENTRAR NO SITE
+// ENTRAR NO MENU
 // ========================================
 
 if (botaoEntrar) {
     botaoEntrar.addEventListener("click", () => {
-        const menu = document.getElementById("menu");
-
-        if (menu) {
-            menu.scrollIntoView({
-                behavior: "smooth"
-            });
-        }
+        document.getElementById("menu")?.scrollIntoView({
+            behavior: "smooth"
+        });
     });
 }
 
 
 // ========================================
-// ABRIR UMA PÁGINA
+// ABRIR PÁGINAS
 // ========================================
 
 function abrirPagina(id) {
 
-    // Esconde todas as páginas
-    paginas.forEach((pagina) => {
+    paginas.forEach(pagina => {
         pagina.hidden = true;
     });
 
-    // Encontra a página selecionada
     const paginaSelecionada = document.getElementById(id);
 
-    if (paginaSelecionada) {
+    if (!paginaSelecionada) {
+        console.error("Página não encontrada:", id);
+        return;
+    }
 
-        paginaSelecionada.hidden = false;
+    paginaSelecionada.hidden = false;
 
-        // Volta a rolagem para o início da seção
+    // Pequeno atraso para garantir que a página já esteja visível
+    requestAnimationFrame(() => {
         paginaSelecionada.scrollIntoView({
             behavior: "smooth",
             block: "start"
         });
-
-    }
+    });
 }
 
 
@@ -69,15 +63,13 @@ function abrirPagina(id) {
 // CLIQUE NOS CARTÕES
 // ========================================
 
-botoesCards.forEach((card) => {
+botoesCards.forEach(cartao => {
 
-    card.addEventListener("click", () => {
+    cartao.addEventListener("click", () => {
 
-        const destino = card.dataset.target;
+        const destino = cartao.dataset.target;
 
-        if (destino) {
-            abrirPagina(destino);
-        }
+        abrirPagina(destino);
 
     });
 
@@ -85,26 +77,20 @@ botoesCards.forEach((card) => {
 
 
 // ========================================
-// BOTÕES DE VOLTAR
+// VOLTAR AO MENU
 // ========================================
 
-botoesVoltar.forEach((botao) => {
+botoesVoltar.forEach(botao => {
 
     botao.addEventListener("click", () => {
 
-        // Esconde todas as páginas
-        paginas.forEach((pagina) => {
+        paginas.forEach(pagina => {
             pagina.hidden = true;
         });
 
-        // Volta ao menu
-        const menu = document.getElementById("menu");
-
-        if (menu) {
-            menu.scrollIntoView({
-                behavior: "smooth"
-            });
-        }
+        document.getElementById("menu")?.scrollIntoView({
+            behavior: "smooth"
+        });
 
     });
 
@@ -117,12 +103,9 @@ botoesVoltar.forEach((botao) => {
 
 function criarCoracoes(quantidade = 24) {
 
-    // Respeita a configuração de acessibilidade
-    const movimentoReduzido = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (movimentoReduzido) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
 
     const simbolos = ["💛", "💙"];
 
@@ -135,20 +118,16 @@ function criarCoracoes(quantidade = 24) {
         coracao.textContent =
             simbolos[Math.floor(Math.random() * simbolos.length)];
 
-        // Posição horizontal aleatória
         coracao.style.left = Math.random() * 100 + "vw";
 
-        // Tamanho aleatório
         coracao.style.fontSize =
             Math.random() * 15 + 15 + "px";
 
-        // Duração aleatória
         coracao.style.animationDuration =
             Math.random() * 3 + 3 + "s";
 
         document.body.appendChild(coracao);
 
-        // Remove depois da animação
         coracao.addEventListener("animationend", () => {
             coracao.remove();
         });
@@ -159,23 +138,19 @@ function criarCoracoes(quantidade = 24) {
 
 
 // ========================================
-// BOTÃO SURPRESA
+// SURPRESA
 // ========================================
 
 if (botaoSurpresa && mensagemSecreta) {
 
     botaoSurpresa.addEventListener("click", () => {
 
-        // Revela a mensagem
         mensagemSecreta.hidden = false;
 
-        // Altera o botão
         botaoSurpresa.textContent = "Surpresa revelada! 💛";
 
-        // Impede vários cliques
         botaoSurpresa.disabled = true;
 
-        // Solta corações
         criarCoracoes(30);
 
     });
@@ -184,15 +159,16 @@ if (botaoSurpresa && mensagemSecreta) {
 
 
 // ========================================
-// ESTADO INICIAL DO SITE
+// ESTADO INICIAL
 // ========================================
 
-// Mantém todas as páginas internas escondidas
-paginas.forEach((pagina) => {
+paginas.forEach(pagina => {
     pagina.hidden = true;
 });
 
-// Mantém a surpresa escondida
 if (mensagemSecreta) {
     mensagemSecreta.hidden = true;
 }
+
+console.log("Site carregado corretamente! 💛💙");
+console.log("Cartões encontrados:", botoesCards.length);
